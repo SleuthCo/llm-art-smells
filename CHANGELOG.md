@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 - 2026-12-08
+
+- New `references/design-craft.md`: professional design checks for image-led work, each written as a rule plus a test. Covers hierarchy, typography, layout and grid, color, imagery and cropping, reduction, a proof list to run before shipping, and handover.
+- SKILL.md gains a design mode that builds with the craft checks and reports failed checks after the smell table.
+- From the field test: measure tangents instead of eyeballing them (rotated elements reach further than their boxes), knock out the white backdrop around any image placed on a colored background (edge-connected white only) instead of cropping into the image, and choose objects whose own tone suits the background.
+
 ## 0.2.0 - 2026-12-08
 
 Changes from the first field test: auditing and replacing a collector forum's AI-generated header banner. The 0.1.0 rubric scored that banner as only mildly smelly and missed its two worst problems, and a human reviewer caught a third in the replacement.

@@ -22,6 +22,9 @@ The governing idea comes from cinematography: **motivated lighting**. Every ligh
 
 ```text
 llm-art-smells/SKILL.md     The skill: brief, prompt rules, audit rubric, output format
+llm-art-smells/references/design-craft.md
+                            Craft checks for image-led design: hierarchy, type, layout,
+                            color, cropping, reduction, proofing, handover
 docs/LLM_ART_SMELLS.md      The long-form guide for human readers
 ```
 
@@ -31,6 +34,7 @@ The skill runs in two places:
 
 - **Before generation (brief).** The agent fills in a short brief (about, light, surfaces, text, type, framing, focus, palette, action, medium, objects) and writes the prompt from it. It refuses the usual incantation tokens (`8k`, `trending on artstation`, `cinematic lighting`, and others) and replaces them with the specific thing they stood for.
 - **After generation (audit).** An agent that can see images scores the result against the nine smells: `Clean`, `Smell`, `Motivated`, or `Not visible`, each with evidence that points to a region of the image. It then gives one biggest fix. A smell is never a smell when the brief asked for it.
+- **For designs (craft).** For banners, posters, and covers, the agent also builds and proofs with `references/design-craft.md`: testable checks for hierarchy, typography, layout, color, cropping, and reduction, and a proof list (actual size, in context, small, narrow, squint, grayscale, every word, the file).
 
 ## Quick start
 
@@ -42,7 +46,7 @@ The audit needs a model that can see images. Without vision, the skill runs the 
 
 ## Status and limitations
 
-Version 0.2.0. The guide and the brief/prompt rules are ready to use. The audit is **not yet validated**: there is no reference image set with known verdicts yet, so audit consistency across models is untested.
+Version 0.3.0. The guide and the brief/prompt rules are ready to use. The audit is **not yet validated**: there is no reference image set with known verdicts yet, so audit consistency across models is untested.
 
 Some smells should be easier for a vision model to judge than others, though this is untested. Prompt residue (3), the bullseye (4), the sunset monoculture (6), and counterfeit artifacts (9) are local and visible, although (9) needs a model that knows the real objects. Unmotivated light (1) and greeble debt (5) need a judgment about the whole scene and are likely less consistent. Treat audit verdicts on those as prompts for a human look, not as final.
 

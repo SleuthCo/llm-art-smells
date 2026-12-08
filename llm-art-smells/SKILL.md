@@ -2,7 +2,7 @@
 name: llm-art-smells
 description: Write image-generation prompts and review generated images and image-led designs (banners, posters, covers) for the nine LLM art smells (unmotivated light, lacquer, prompt residue, bullseye composition, greeble debt, sunset monoculture, epic loneliness, period costume, counterfeit artifacts). Use before generating any image, when writing or improving an image prompt, when designing a banner or poster around imagery, and when asked to critique, audit, or pick between generated images. Do not apply to photographs or human-made art unless the user asks.
 metadata:
-  version: 0.2.0
+  version: 0.3.0
   license: CC-BY-4.0
 ---
 
@@ -21,10 +21,11 @@ The governing rule is **motivation**. Every element of the image (light, detail,
 | An image, or a prompt for an image | Brief, then prompt (sections 2–3) |
 | A critique of an image, or "which one is best" | Audit (section 4) |
 | An image, and you can see the result | Brief, prompt, generate, audit, then at most one revision pass |
+| A design: banner, poster, cover, social card | Brief, then build with `references/design-craft.md`, then audit plus its proof list (section 4), then at most one revision pass |
 
 If you cannot see images, run the brief and prompt modes only. Say that no visual audit was done. Do not guess what an image looks like from its prompt.
 
-**Graphic design.** The skill also applies to banners, posters, covers, and other designs built around images. There, set type and a centered logo lockup are normal. Judge the type as part of the image: a typeface is a period signal like any other (smell 8).
+**Graphic design.** The skill also applies to banners, posters, covers, and other designs built around images. There, set type and a centered logo lockup are normal. Judge the type as part of the image: a typeface is a period signal like any other (smell 8). Read `references/design-craft.md` before you build a design: it holds the checks for hierarchy, type, layout, color, cropping, reduction, and proofing.
 
 ## 2. The brief
 
@@ -102,6 +103,8 @@ Inspect the image against each smell. For each one, give a verdict and point to 
 
 Biggest fix: <the single change that removes the most smell, as a prompt edit or a post step>
 ```
+
+For a design, add the craft results after the table: the proof steps from `references/design-craft.md` section 7 that you ran, and each failed check with its evidence. List failures only. The biggest fix can come from either list.
 
 Rules for the audit:
 
