@@ -1,0 +1,17 @@
+LLM Art Smells
+Copyright 2026 SleuthCo and contributors
+
+The guide (docs/LLM_ART_SMELLS.md) and the agent skill (llm-art-smells/SKILL.md)
+are licensed under the Creative Commons Attribution 4.0 International licence (CC-BY-4.0).
+
+Inspiration:
+This guide is a companion to "LLM UI Smells", a gist by GitHub user birep
+(https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb). It follows the
+same structure but contains no text from that work. SleuthCo is not affiliated
+with its author.
+
+Trademarks:
+Product and service names that appear as examples of prompt tokens (for example
+ArtStation, Octane Render, Unreal Engine, and Kodak Portra) are trademarks of
+their owners. They are named only to describe prompting practice. This project
+is not affiliated with or endorsed by those owners.
