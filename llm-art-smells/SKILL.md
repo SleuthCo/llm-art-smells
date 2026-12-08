@@ -2,7 +2,7 @@
 name: llm-art-smells
 description: Write image-generation prompts and review generated images and image-led designs (banners, posters, covers) for the nine LLM art smells (unmotivated light, lacquer, prompt residue, bullseye composition, greeble debt, sunset monoculture, epic loneliness, period costume, counterfeit artifacts). Use before generating any image, when writing or improving an image prompt, when designing a banner or poster around imagery, and when asked to critique, audit, or pick between generated images. Do not apply to photographs or human-made art unless the user asks.
 metadata:
-  version: 0.3.0
+  version: 0.4.0
   license: CC-BY-4.0
 ---
 
@@ -20,8 +20,8 @@ The governing rule is **motivation**. Every element of the image (light, detail,
 |---|---|
 | An image, or a prompt for an image | Brief, then prompt (sections 2–3) |
 | A critique of an image, or "which one is best" | Audit (section 4) |
-| An image, and you can see the result | Brief, prompt, generate, audit, then at most one revision pass |
-| A design: banner, poster, cover, social card | Brief, then build with `references/design-craft.md`, then audit plus its proof list (section 4), then at most one revision pass |
+| An image, and you can see the result | Brief, prompt, generate, then the revision loop (section 5) |
+| A design: banner, poster, cover, social card | Brief, then build with `references/design-craft.md`, then audit plus its proof list (section 4), then the revision loop (section 5) |
 
 If you cannot see images, run the brief and prompt modes only. Say that no visual audit was done. Do not guess what an image looks like from its prompt.
 
@@ -101,8 +101,17 @@ Inspect the image against each smell. For each one, give a verdict and point to 
 | 1 | Unmotivated light | Smell | Gold rim light on the figure's left side; the only source (window) is on the right. |
 ...
 
-Biggest fix: <the single change that removes the most smell, as a prompt edit or a post step>
+Brief check:
+| Field | Met? | Evidence |
+|-------|------|----------|
+| Light | No | All ceiling panels on; the brief asked for half switched off. |
+...
+
+Score: <smells + brief misses + craft failures; lower is better>
+Biggest fix: <the single change that removes the most failure, as a prompt edit, an image edit, or a post step>
 ```
+
+**Brief check.** Check every brief field against the image: `Yes`, `No`, or `Not visible`, with evidence. An image can pass every smell and still miss the brief; a miss counts as a failure.
 
 For a design, add the craft results after the table: the proof steps from `references/design-craft.md` section 7 that you ran, and each failed check with its evidence. List failures only. The biggest fix can come from either list.
 
@@ -111,9 +120,37 @@ Rules for the audit:
 - Evidence names a region of the image ("upper left", "the figure's jacket"). A verdict without evidence is not allowed.
 - Do not report a smell you cannot point to. Do not invent detail you cannot see.
 - Rank by impact. Counterfeit artifacts (9) and prompt residue (3) are usually the most damaging, because the audience spots them fastest. For an expert audience, (9) comes first.
-- Give one biggest fix, not nine. After one revision pass, stop and report what remains; do not loop.
+- Give one biggest fix, not nine. Fix one thing per pass, so you can tell what each change did.
 - When comparing several images, audit each one, then choose the one with the fewest unmotivated smells, not the one that looks most impressive at thumbnail size.
 
-## 5. Summary rule
+## 5. The revision loop
+
+Generate, audit, fix, and audit again until the image is clean or a stop rule fires. The loop is bounded: some fixes never take with a given model, and an unbounded loop burns generations and drifts the image.
+
+**The independent auditor.** The agent that wrote the prompt must not grade the result: it knows what it meant and tends to see it. Run every audit in a fresh context, such as a subagent or a separate session, that receives only the image, the brief, and section 4 of this skill. It never sees the prompts, the fixes, or earlier images. A different model is better still. If no fresh context is available, say that the audit was self-graded.
+
+**Each pass:**
+
+1. **Audit** with the independent auditor: smell table, brief check, craft failures for a design, and the score.
+2. **Stop** if every row is `Clean`, `Motivated`, or `Yes`.
+3. **Pick the next fix.** Structural fixes come before local ones, even when the auditor ranks a local fix higher: regenerating throws away every local edit made before it. Among fixes of the same kind, take the auditor's biggest.
+4. **Choose the method.** Edit the image when the fix is local: light, color, one object, text. Regenerate from a revised prompt when it is structural: camera position, composition, lens. Image edits rarely move the camera. A crop is a valid framing fix that keeps everything else: it can cut an element by the frame edge or move the subject off center. When regenerating, describe the subject first and secondary elements briefly: a long description of a background element can make it the whole picture.
+5. **Apply it**, then return to step 1 with the new image.
+
+**Regression.** If the new image fails a row that the previous image passed, or scores worse, discard it and continue from the best image so far. Decide by the independent audit, not by your own impression: a regeneration that looks better to the prompt writer can score worse.
+
+**Auditor noise.** Independent audits of the same pixels can disagree, especially on light. When a pass decides between keeping and discarding, or when a row flips between two near-identical images, audit again in another fresh context and take the majority verdict for that row.
+
+**Keep the best, not the latest.** Track each image's score. Deliver the lowest-scoring image, which is not always the last one.
+
+**Stop rules.** Stop at whichever comes first:
+
+- Everything passes.
+- 4 passes after the first image.
+- The same row fails twice in a row. Then change method once (edit to regenerate, or regenerate to a post-production step in an image editor). If it fails again, mark that row `Not achievable with <model>` and stop.
+
+**Report.** Give the best image, its final audit, a one-line log per pass (the fix tried, the method, the score before and after), and anything marked not achievable.
+
+## 6. Summary rule
 
 If you cannot say where the light comes from, why the subject is where it is, and where the eye should land first, the image is not finished. It is an average.

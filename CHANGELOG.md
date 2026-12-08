@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 - 2026-12-08
+
+- The single revision pass becomes a bounded **revision loop** (SKILL.md section 5): fix one thing per pass, choose edit or regenerate by whether the fix is local or structural, discard regressions, keep the best-scoring image, and stop when everything passes, after 4 passes, or when the same item fails twice even after a change of method.
+- Audits run in an **independent context** that sees only the image, the brief, and the audit rules, so the prompt writer never grades its own work.
+- From the first loop run: structural fixes before local ones (regeneration discards local edits); a crop counts as a framing fix; describe the subject first when regenerating; decide regressions by the independent audit, not the prompt writer's impression; re-audit and take the majority when verdicts flip between near-identical images.
+- New **brief check** in the audit output. Field test: a skill-built image passed every smell but missed the brief's lighting and camera position.
+
 ## 0.3.0 - 2026-12-08
 
 - New `references/design-craft.md`: professional design checks for image-led work, each written as a rule plus a test. Covers hierarchy, typography, layout and grid, color, imagery and cropping, reduction, a proof list to run before shipping, and handover.
