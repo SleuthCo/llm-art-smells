@@ -66,7 +66,7 @@ None of this is because the model is "bad at art." It is very good at a specific
 
 **Why it happens:** The model saw millions of images where text, signatures, and stock watermarks co-occur with certain subjects, and it reproduces the *pattern* of their presence. Literal prompt words leak because text-in-image is one way to "match" a caption.
 
-**The fix:** Treat every glyph in the image as a defect until proven otherwise. Either make the text real (set it yourself, in a real font, in post) or remove it. Never ship almost-text; it is the single fastest tell to a viewer, and it says "nobody looked at this."
+**The fix:** Treat every glyph in the image as a defect until proven otherwise. Either make the text real (set it yourself, in a real font, in post) or remove it. Never ship almost-text; it is the single fastest tell to a viewer, and it says "nobody looked at this." Real text counts too when a crop or an overlap cuts it mid-word: a sliced caption reads as almost-text at a glance.
 
 > ❌ A bookshop window with eleven spines reading *Thhe Arnt of Wnder*.
 > ✅ A bookshop window where the spines are out of focus, or where three are legible because you put them there.
@@ -79,7 +79,7 @@ None of this is because the model is "bad at art." It is very good at a specific
 
 **Why it happens:** Training data over-represents product shots, portraits, and stock photos composed for the center crop. Centered subjects also win the four-up grid because they read in a fraction of a second.
 
-**The fix:** Decide what the image is *about* before deciding where the subject goes. Ask for the subject small in frame, cut off by the edge, seen from behind a foreground object, or absent. Specify lens and aperture as if they were real ("28mm, f/8, everything sharp") so depth of field becomes a choice instead of a filter.
+**The fix:** Decide what the image is *about* before deciding where the subject goes. Ask for the subject small in frame, cut off by the edge, seen from behind a foreground object, or absent. Specify lens and aperture as if they were real ("28mm, f/8, everything sharp") so depth of field becomes a choice instead of a filter. A logo lockup or masthead is the exception: centering is a convention there, and a reason.
 
 ---
 
@@ -118,13 +118,26 @@ None of this is because the model is "bad at art." It is very good at a specific
 
 ---
 
-### Smell 8: Counterfeit Analog
+### Smell 8: Period Costume
 
-**What it looks like:** The over-correction. Someone noticed the lacquer and the glow, so now every image is "shot on Kodak Portra 400, 35mm, candid, film grain, light leaks, slightly out of focus." Uniform grain over a digitally clean image. Light leaks in the same corner every time. Flash-photography "authenticity" on scenes that no one would ever have photographed with a flash. Imperfection applied as a filter.
+**What it looks like:** The over-correction, and its relatives. Someone noticed the lacquer and the glow, so now every image is "shot on Kodak Portra 400, 35mm, candid, film grain, light leaks." Uniform grain over a digitally clean image. Light leaks in the same corner every time. In design work the same move wears different clothes: ribbon banners, scrollwork, distressed textures, an italic serif and a line of spaced-out capitals saying "EST. 2006." The era is applied as a filter, not drawn from the subject.
 
-**Why it happens:** Prompt culture discovered that analog cues defeat the gloss, and the trick spread until it became its own monoculture. Real film has imperfections that follow physics (grain in the shadows, halation around bright highlights, focus falling off on a plane). Counterfeit analog has imperfections that follow a preset.
+**Why it happens:** Prompt culture discovered that analog cues defeat the gloss, and design culture discovered that "vintage" cues signal taste. Both tricks spread until they became their own monoculture. Real film has imperfections that follow physics (grain in the shadows, halation around bright highlights, focus falling off on a plane). Real period design follows its printing technology and its subject. Costume follows a preset.
 
-**The fix:** Use analog cues only when the image is supposed to *be* a photograph from that context, and then make the imperfections consistent with the camera and the moment. If the grain, the leak, and the focus error don't share a cause, they are costume. An honest digital image beats a dishonest film one.
+**The fix:** Ask what era the subject actually belongs to, and take cues only from that, for a reason you can state. If the image shows 1880s tobacco cards, the type can come from the condensed gothics those cards were captioned in, not from a generic "old-timey" serif. If the grain, the leak, the ribbon, or the typeface does not share a cause with the subject, it is costume. An honest modern image beats a dishonest old one.
+
+---
+
+### Smell 9: Counterfeit Artifacts
+
+**What it looks like:** Invented versions of real kinds of objects: trading cards from sets that never existed, coins with nonsense legends, stamps, banknotes, maps, cereal boxes. The model knows the *shape* of the genre, so the result is plausible at thumbnail size. Sometimes an invented card drifts into a known character or brand, which is a rights problem as well as a taste problem.
+
+**Why it happens:** The model renders the category, not an instance. For most viewers that is invisible. For the people who care most about the subject (collectors, numismatists, historians, fans), it is the first thing they see, and it tells them the maker did not know or did not care what the real ones look like.
+
+**The fix:** Do not generate the object. Use real ones: museum open-access collections, public-domain archives, or the audience's own scans, with the license checked and a credit line. Then design *around* them: light, type, layout, and palette are where the model or the designer adds value. Crop and overlap so the objects' own printing stays whole (see Smell 3).
+
+> ❌ A forum banner for card collectors with five cards from sets that never existed.
+> ✅ The same banner with five real 1880s cards from a museum's public-domain collection, credited.
 
 ---
 
@@ -136,12 +149,13 @@ Run this before you ship, post, or print.
 |---|---|---|
 | **Light** | Can I point to the source of every highlight and shadow? | Name a source, regenerate or paint out the rest |
 | **Surface** | Do different materials look like different materials? | Prompt for wear and history; break up the sheen |
-| **Text** | Is every glyph real, intended, and correct? | Remove it or set it yourself in post |
-| **Composition** | Is the subject centered because the image needs it, or by default? | Reframe; specify lens, aperture, and placement |
+| **Text** | Is every glyph real, intended, correct, and whole (not sliced by a crop or overlap)? | Remove it, set it yourself in post, or re-crop |
+| **Composition** | Is the subject centered because the image needs it, or by default? (A logo lockup may be.) | Reframe; specify lens, aperture, and placement |
 | **Hierarchy** | When I squint, does one region still hold the eye? | Budget detail; quiet the rest of the frame |
 | **Palette** | Could I name the colors, and do they belong to this place and time? | Write an explicit palette; cut saturation |
 | **Emotion** | Is the feeling specific, or is it just "epic"? | Give the subject a small, concrete action |
-| **Analog cues** | Do the grain, blur, and leaks share a physical cause? | Remove them or make them consistent |
+| **Period cues** | Do the grain, ornament, and typefaces share a cause with the subject's era or medium? | Remove them, or take cues from the real period |
+| **Objects** | Are real kinds of objects (cards, coins, maps) real ones, licensed and credited? | Replace invented ones with real images |
 
 ---
 

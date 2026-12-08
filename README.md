@@ -2,11 +2,11 @@
 
 A field guide to the recognizable defaults of generated images, plus an agent skill that writes better image prompts and audits the results.
 
-Generated images drift toward the center of their training data: glowing, glossy, centered, saturated, epic. This repository names eight of those defaults ("smells"), explains why models produce them, and gives an agent a procedure to avoid them.
+Generated images drift toward the center of their training data: glowing, glossy, centered, saturated, epic. This repository names nine of those defaults ("smells"), explains why models produce them, and gives an agent a procedure to avoid them.
 
 The governing idea comes from cinematography: **motivated lighting**. Every light in the frame needs a plausible source. Generalized: every element of an image should be motivated by the subject, not by the model's priors.
 
-## The eight smells
+## The nine smells
 
 1. **Unmotivated light:** rim light and god rays with no source
 2. **The lacquer:** poreless skin, every material equally glossy
@@ -15,7 +15,8 @@ The governing idea comes from cinematography: **motivated lighting**. Every ligh
 5. **Greeble debt:** detail everywhere, hierarchy nowhere
 6. **The sunset monoculture:** teal-and-orange, everything saturated
 7. **Epic loneliness:** the lone figure facing the vast glowing thing
-8. **Counterfeit analog:** fake grain and light leaks as a filter
+8. **Period costume:** fake grain, ribbons, and "old-timey" type with no cause in the subject
+9. **Counterfeit artifacts:** invented cards, coins, or maps shown to people who know the real ones
 
 ## Repository layout
 
@@ -28,8 +29,8 @@ docs/LLM_ART_SMELLS.md      The long-form guide for human readers
 
 The skill runs in two places:
 
-- **Before generation (brief).** The agent fills in a nine-field brief (about, light, surfaces, text, framing, focus, palette, action, medium) and writes the prompt from it. It refuses the usual incantation tokens (`8k`, `trending on artstation`, `cinematic lighting`, and others) and replaces them with the specific thing they stood for.
-- **After generation (audit).** An agent that can see images scores the result against the eight smells: `Clean`, `Smell`, `Motivated`, or `Not visible`, each with evidence that points to a region of the image. It then gives one biggest fix. A smell is never a smell when the brief asked for it.
+- **Before generation (brief).** The agent fills in a short brief (about, light, surfaces, text, type, framing, focus, palette, action, medium, objects) and writes the prompt from it. It refuses the usual incantation tokens (`8k`, `trending on artstation`, `cinematic lighting`, and others) and replaces them with the specific thing they stood for.
+- **After generation (audit).** An agent that can see images scores the result against the nine smells: `Clean`, `Smell`, `Motivated`, or `Not visible`, each with evidence that points to a region of the image. It then gives one biggest fix. A smell is never a smell when the brief asked for it.
 
 ## Quick start
 
@@ -41,9 +42,9 @@ The audit needs a model that can see images. Without vision, the skill runs the 
 
 ## Status and limitations
 
-Version 0.1.0. The guide and the brief/prompt rules are ready to use. The audit is **not yet validated**: there is no reference image set with known verdicts yet, so audit consistency across models is untested.
+Version 0.2.0. The guide and the brief/prompt rules are ready to use. The audit is **not yet validated**: there is no reference image set with known verdicts yet, so audit consistency across models is untested.
 
-Some smells should be easier for a vision model to judge than others, though this is untested. Prompt residue (3), the bullseye (4), and the sunset monoculture (6) are local and visible. Unmotivated light (1) and greeble debt (5) need a judgment about the whole scene and are likely less consistent. Treat audit verdicts on those as prompts for a human look, not as final.
+Some smells should be easier for a vision model to judge than others, though this is untested. Prompt residue (3), the bullseye (4), the sunset monoculture (6), and counterfeit artifacts (9) are local and visible, although (9) needs a model that knows the real objects. Unmotivated light (1) and greeble debt (5) need a judgment about the whole scene and are likely less consistent. Treat audit verdicts on those as prompts for a human look, not as final.
 
 Contributions of reference images with agreed verdicts are the most useful thing you can send. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
