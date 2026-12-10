@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0 - 2026-12-10
+
+From the antiques-sign field test, where independent auditors contradicted each other on identical pixels and three small silhouettes never passed:
+
+- **Majority audit:** every keep-or-discard is decided by the majority of three independent audits. A three-way split counts as failed. A single-audit run must say its decisions are provisional.
+- **Fix order:** a local fix applied as a repeatable post step (a compositing script) can come before structural fixes, since it can be reapplied to any regenerated image.
+- **One emblem:** the brief and the craft checks now prefer one large emblem over several small icons when objects must read from a distance, with a 25% test.
+- **Report:** anything marked not achievable names the kind of help that could achieve it.
+
 ## 0.4.0 - 2026-12-08
 
 - The single revision pass becomes a bounded **revision loop** (SKILL.md section 5): fix one thing per pass, choose edit or regenerate by whether the fix is local or structural, discard regressions, keep the best-scoring image, and stop when everything passes, after 4 passes, or when the same item fails twice even after a change of method.

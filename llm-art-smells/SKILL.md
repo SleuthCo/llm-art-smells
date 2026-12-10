@@ -2,7 +2,7 @@
 name: llm-art-smells
 description: Write image-generation prompts and review generated images and image-led designs (banners, posters, covers) for the nine LLM art smells (unmotivated light, lacquer, prompt residue, bullseye composition, greeble debt, sunset monoculture, epic loneliness, period costume, counterfeit artifacts). Use before generating any image, when writing or improving an image prompt, when designing a banner or poster around imagery, and when asked to critique, audit, or pick between generated images. Do not apply to photographs or human-made art unless the user asks.
 metadata:
-  version: 0.4.0
+  version: 0.5.0
   license: CC-BY-4.0
 ---
 
@@ -47,6 +47,8 @@ Medium:    Photograph, painting, illustration, etc. Analog cues only if the imag
 Objects:   Any real kind of object the image shows (trading cards, coins, stamps,
            maps, packaging, book covers). Use real, licensable images of real
            ones. Never generate imitations for an audience that knows the originals.
+           When objects must read from a distance (a sign, a banner, an icon), prefer
+           one large emblem over several small ones.
 ```
 
 ## 3. Writing the prompt
@@ -133,13 +135,13 @@ Generate, audit, fix, and audit again until the image is clean or a stop rule fi
 
 1. **Audit** with the independent auditor: smell table, brief check, craft failures for a design, and the score.
 2. **Stop** if every row is `Clean`, `Motivated`, or `Yes`.
-3. **Pick the next fix.** Structural fixes come before local ones, even when the auditor ranks a local fix higher: regenerating throws away every local edit made before it. Among fixes of the same kind, take the auditor's biggest.
+3. **Pick the next fix.** Structural fixes come before local ones, even when the auditor ranks a local fix higher: regenerating throws away every local edit made before it. The exception is a local fix you apply as a repeatable post step, such as a compositing script, which can be reapplied to any new image; then take the auditor's biggest fix first. Among fixes of the same kind, take the auditor's biggest.
 4. **Choose the method.** Edit the image when the fix is local: light, color, one object, text. Regenerate from a revised prompt when it is structural: camera position, composition, lens. Image edits rarely move the camera. A crop is a valid framing fix that keeps everything else: it can cut an element by the frame edge or move the subject off center. When regenerating, describe the subject first and secondary elements briefly: a long description of a background element can make it the whole picture.
 5. **Apply it**, then return to step 1 with the new image.
 
 **Regression.** If the new image fails a row that the previous image passed, or scores worse, discard it and continue from the best image so far. Decide by the independent audit, not by your own impression: a regeneration that looks better to the prompt writer can score worse.
 
-**Auditor noise.** Independent audits of the same pixels can disagree, especially on light. When a pass decides between keeping and discarding, or when a row flips between two near-identical images, audit again in another fresh context and take the majority verdict for that row.
+**Majority audit.** Independent audits of the same pixels disagree, especially on light, type details and size judgments. Decide every keep-or-discard by the majority of three independent audits, each in its own fresh context. Score each row by the majority verdict; a row on which the three split three ways counts as failed. This triples the audit cost: if the budget allows only one audit per pass, say so in the report and treat every keep-or-discard as provisional.
 
 **Keep the best, not the latest.** Track each image's score. Deliver the lowest-scoring image, which is not always the last one.
 
@@ -149,7 +151,7 @@ Generate, audit, fix, and audit again until the image is clean or a stop rule fi
 - 4 passes after the first image.
 - The same row fails twice in a row. Then change method once (edit to regenerate, or regenerate to a post-production step in an image editor). If it fails again, mark that row `Not achievable with <model>` and stop.
 
-**Report.** Give the best image, its final audit, a one-line log per pass (the fix tried, the method, the score before and after), and anything marked not achievable.
+**Report.** Give the best image, its final audit, a one-line log per pass (the fix tried, the method, the score before and after), and anything marked not achievable, with the kind of help that could achieve it (an illustrator, a photographer, a retoucher).
 
 ## 6. Summary rule
 

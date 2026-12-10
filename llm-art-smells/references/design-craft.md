@@ -58,6 +58,8 @@ The governing rule is still motivation. Each element needs a job you can state i
   *Test:* view every edge and corner enlarged on the real background. No backdrop white shows, nothing inside the object turned the background color, and no part of the object was cropped.
 - **Pick objects for the ground.** An object printed on pale stock still reads as a white block on a dark ground, however tightly you crop it. Choose objects whose own tone suits the background, or change the background.
 - **One treatment for all images.** One shadow direction and softness, one corner radius, one border rule. Mixed treatments read as collage by accident.
+- **One emblem beats three icons.** Small silhouettes of specific objects rarely read at thumbnail size, and each one is another chance to get a real object wrong. When an image must say what something is from a distance, use one large emblem and let the words carry the rest.
+  *Test:* view at 25%. Every image element is still identifiable; if not, enlarge it, drop it, or merge to one.
 - **Real objects are real** (smell 9): use licensed images of real things, keep the license, and credit them where the audience will see it.
 - **Resolution.** Export images at 2× their display size. Never upscale past the source. If the source is too small, show it smaller.
 
